@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taufiqur Rahaman · Water and environmental systems research</title>
+<meta name="description" content="Taufiqur Rahaman is a doctoral researcher in Industrial Engineering at Lamar University working on sensor networks, data integration and auditable models for water and air infrastructure.">
+<meta property="og:title" content="Taufiqur Rahaman">
+<meta property="og:description" content="Research and open-source tools for observing and managing water and air infrastructure.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rahamantaufiqur27.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b5c7a'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'%3ETR%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav aria-label="Sections">
+    <a class="brand" href="#top">Taufiqur Rahaman</a>
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#background">Background</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <p class="eyebrow">Doctoral researcher · Industrial Engineering · Lamar University</p>
+  <h1>Taufiqur Rahaman</h1>
+  <p class="lead">I work on the data and analytics behind water and air infrastructure: where to put
+  sensors, how to combine what different agencies record, how to choose treatment, and how to build
+  models that an engineer or a regulator can check by hand.</p>
+  <p class="links">
+    <a href="https://github.com/rahamantaufiqur27">GitHub</a>
+    <a href="https://scholar.google.com/citations?user=bqV1cgsAAAAJ">Google Scholar</a>
+    <a href="https://www.linkedin.com/in/taufiqur-rahaman-30320730a">LinkedIn</a>
+  </p>
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <p>I am an environmental engineer by training. I hold an M.S. in Environmental Engineering from
+  Lamar University and a B.Sc. in Civil Engineering from Rajshahi University of Engineering and
+  Technology, and I am now pursuing a Ph.D. in Industrial Engineering at Lamar University, supervised
+  by Dr. James Curry. Before graduate school I worked as an environmental engineer on industrial
+  wastewater treatment design and on air and water quality monitoring.</p>
+  <p>My research starts from a practical problem. Most water systems are run without being
+  continuously observed, and the records that do exist sit in separate agencies that do not reference
+  one another. The treatment science is mature. What is missing is the layer that comes after the
+  sensor: the data pipeline, the quality control, and analysis that is plain enough to act on. I work
+  on that layer and publish both the methods and the code, so that small utilities and the firms that
+  serve them can use it.</p>
+</section>
+
+<section id="research">
+  <h2>Research areas</h2>
+  <ul class="areas">
+    <li><strong>Environmental monitoring networks.</strong> Sensor placement under a budget, telling
+    instrument faults from real events, and maintenance scheduling.</li>
+    <li><strong>Environmental data integration.</strong> Pipelines and warehouse design for water and
+    air quality data held by different agencies, with GIS outputs.</li>
+    <li><strong>PFAS and emerging contaminants.</strong> Treatment selection among activated carbon,
+    ion exchange and membranes under real cost and regulatory constraints.</li>
+    <li><strong>Explainable models for infrastructure.</strong> Predictive models whose reasoning can
+    be written out and audited.</li>
+    <li><strong>Geospatial risk assessment.</strong> InSAR and remote sensing for ground subsidence
+    and multi-hazard environmental risk.</li>
+    <li><strong>Resource recovery.</strong> Energy and nutrient recovery in wastewater treatment.</li>
+  </ul>
+</section>
+
+<section id="projects">
+  <h2>Open-source projects</h2>
+  <p class="section-note">Each project runs on public U.S. data, ships with tests, and states its
+  limitations. The numbers below come from the repositories' own reproducible runs.</p>
+
+  <article class="project">
+    <h3><a href="https://github.com/rahamantaufiqur27/water-quality-data-integration">Water quality data integration</a></h3>
+    <p>A pipeline that brings U.S. Geological Survey sensor readings and EPA drinking-water system
+    records into one layered warehouse, flags every reading, fills short gaps with labelled
+    estimates, grades sensor health and exports GIS-ready layers.</p>
+    <ul>
+      <li>In a ten-day run on Texas, 29 of 106 listed stations returned no data, and 14 sensors were
+      transmitting only the agency's no-data value.</li>
+      <li>A backtest on real readings showed which gap-filling method works for which parameter, and
+      the pipeline was changed to follow it.</li>
+    </ul>
+    <figure><img src="assets/img/water-quality-data-integration.png" alt="Map of Texas water-quality stations coloured by sensor health" loading="lazy" width="1050" height="900"></figure>
+    <p class="tags">Python · DuckDB · SQL · USGS NWIS · EPA ECHO</p>
+  </article>
+
+  <article class="project">
+    <h3><a href="https://github.com/rahamantaufiqur27/water-sensor-network-analytics">Water sensor network analytics</a></h3>
+    <p>Three connected tools: exact sensor placement under a budget on EPANET networks, a classifier
+    that separates instrument faults from water-quality events, and a crew-constrained maintenance
+    scheduler driven by how much each sensor matters.</p>
+    <ul>
+      <li>Five well-placed sensors detect contamination in 6.4 hours on average, against 12.0 hours
+      for twelve placed at random.</li>
+      <li>On real sonde data with simulated disturbances, false event alarms caused by instrument
+      faults fall from 72% to 14%.</li>
+    </ul>
+    <figure><img src="assets/img/water-sensor-network-analytics.png" alt="Detection time and mass consumed against number of sensors for optimal, greedy and random placement" loading="lazy" width="1500" height="570"></figure>
+    <p class="tags">Python · WNTR / EPANET · mixed-integer programming · scikit-learn</p>
+  </article>
+
+  <article class="project">
+    <h3><a href="https://github.com/rahamantaufiqur27/pfas-treatment-selector">PFAS treatment selector</a></h3>
+    <p>A screening tool for water systems over the federal PFAS limits. It compares activated carbon,
+    ion exchange and reverse osmosis using EPA's published bed-life regressions and all 2,592 of
+    EPA's published cost equations, under both the 2024 rule and the 2026 proposal.</p>
+    <ul>
+      <li>Reproduces EPA's small-system cost-per-household table to within 1%.</li>
+      <li>On EPA's national monitoring data, the 2026 proposal changes the number of systems needing
+      treatment by fewer than 1 in 100.</li>
+    </ul>
+    <figure><img src="assets/img/pfas-treatment-selector.png" alt="Screening cost per thousand gallons against plant size for three PFAS treatment technologies" loading="lazy" width="1500" height="570"></figure>
+    <p class="tags">Python · EPA cost models · UCMR 5</p>
+  </article>
+
+  <article class="project">
+    <h3><a href="https://github.com/rahamantaufiqur27/water-system-compliance-risk">Water system compliance risk</a></h3>
+    <p>An auditable risk score for Safe Drinking Water Act noncompliance, evaluated on 25,955 public
+    water systems in eight states. Every score comes with its reasons, and the reasons add up exactly
+    to the score.</p>
+    <ul>
+      <li>The transparent model gives up 0.005 AUC against a black-box benchmark.</li>
+      <li>No model predicts a first violation from compliance records alone, which is the case for
+      observing the infrastructure directly.</li>
+    </ul>
+    <figure><img src="assets/img/water-system-compliance-risk.png" alt="Evaluation of the compliance risk model: violators found, calibration, and model coefficients" loading="lazy" width="2250" height="630"></figure>
+    <p class="tags">Python · scikit-learn · EPA ECHO</p>
+  </article>
+</section>
+
+<section id="publications">
+  <h2>Publications</h2>
+  <ol class="pubs">
+    <li>Rahaman, T. (2026). Explainable AI (XAI) Digital Twin Framework for Predictive Failure
+    Detection and Lifecycle Management of U.S. Drinking Water Treatment Infrastructure.
+    <em>American Journal of Data Science and Analytics</em>, 7(6), 156–181.</li>
+    <li>Rahaman, T. (2026). Satellite-Integrated Multi-Hazard Environmental Risk Assessment Framework
+    for Mining-Adjacent U.S. Communities Using InSAR and GIS. <em>Journal of Sustainable Development
+    and Policy</em>, 5(01), 110–135.</li>
+    <li>Rahaman, T. (2025). Smart Environmental Monitoring Systems for Air and Water Quality
+    Management. <em>American Journal of Advanced Technology and Engineering Solutions</em>, 1(01),
+    1–19. <a href="https://doi.org/10.63125/a08zay47">doi:10.63125/a08zay47</a></li>
+    <li>Yahia, A. K. M., Shahjalal, M., &amp; Rahaman, T. (2025). AI-Driven Sustainable
+    Infrastructure: Smart Materials for Climate-Resilient Urban Design. <em>American Journal of
+    Advanced Technology and Engineering Solutions</em>, 1(01).</li>
+    <li>Rahaman, T., Hossain, M. I., &amp; Sathi, M. A. (2024). Advanced Filtration Techniques in
+    Environmental Engineering. <em>American Journal of Science and Learning for Development</em>,
+    3(2), 22–32. <a href="https://doi.org/10.51699/ajsld.v3i2.3463">doi:10.51699/ajsld.v3i2.3463</a></li>
+    <li>Rahaman, T., Siddikui, A., Abid, A. A., &amp; Ahmed, Z. (2024). Exploring the Viability of
+    Circular Economy in Wastewater Treatment Plants: Energy Recovery and Resource Reclamation.
+    <em>Well Testing Journal</em>, 33(S2), 433–454.</li>
+    <li>Rahaman, T., &amp; Anokye, A. (2022). DinSAR and Remote Sensing Based Predictive Modeling of
+    Ground Subsidence Induced by Mineral Extraction. <em>American Journal of Interdisciplinary
+    Studies</em>, 3(04), 691–729.</li>
+    <li>Rahaman, T., &amp; Islam, M. S. (2021). Study of Shrinkage of Concrete Using Normal Weight
+    and Lightweight Aggregate. <em>International Journal of Engineering Applied Sciences and
+    Technology</em>, 6(6).</li>
+  </ol>
+  <p class="section-note">Citation counts are on
+  <a href="https://scholar.google.com/citations?user=bqV1cgsAAAAJ">Google Scholar</a>.</p>
+</section>
+
+<section id="background">
+  <h2>Background</h2>
+  <div class="columns">
+    <div>
+      <h3>Education</h3>
+      <dl>
+        <dt>Ph.D., Industrial Engineering <span>in progress, 2025–</span></dt>
+        <dd>Lamar University, Beaumont, Texas. Supervisor: Dr. James Curry.</dd>
+        <dt>M.S., Environmental Engineering <span>2024</span></dt>
+        <dd>Lamar University, Beaumont, Texas.</dd>
+        <dt>B.Sc., Civil Engineering</dt>
+        <dd>Rajshahi University of Engineering and Technology, Bangladesh.</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Service and recognition</h3>
+      <ul class="plain">
+        <li>Peer reviewer: American Journal of Data Science and Analytics; Journal of Sustainable
+        Development and Policy; International Journal of Scientific Interdisciplinary Research;
+        American Journal of Interdisciplinary Studies; American Journal of Advanced Technology and
+        Engineering Solutions.</li>
+        <li>Member: IEEE, INFORMS, IISE, SME, ASQ.</li>
+        <li>Best Online Paper Presentation Award, American Scholarly Research Conference, 2025.</li>
+        <li>Invited keynote, Global Summit on Environmental Engineering and Sustainable Chemistry,
+        Zurich, March 2027.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 Taufiqur Rahaman ·
+  <a href="https://github.com/rahamantaufiqur27">GitHub</a> ·
+  <a href="https://scholar.google.com/citations?user=bqV1cgsAAAAJ">Google Scholar</a> ·
+  <a href="https://www.linkedin.com/in/taufiqur-rahaman-30320730a">LinkedIn</a></p>
+</footer>
+
+</body>
+</html>
