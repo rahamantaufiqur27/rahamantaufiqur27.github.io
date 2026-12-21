@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research software · Taufiqur Rahaman</title>
+<meta name="description" content="Open-source research software by Taufiqur Rahaman for water and environmental systems.">
+<meta name="author" content="Taufiqur Rahaman">
+<meta property="og:title" content="Research software · Taufiqur Rahaman">
+<meta property="og:description" content="Open-source research software by Taufiqur Rahaman for water and environmental systems.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rahamantaufiqur27.github.io/software.html">
+<meta property="og:image" content="https://rahamantaufiqur27.github.io/assets/img/taufiqur-rahaman.jpg">
+<link rel="canonical" href="https://rahamantaufiqur27.github.io/software.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f3a5f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'%3ETR%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+
+<aside class="sidebar">
+  <img class="portrait" src="assets/img/taufiqur-rahaman.jpg" alt="Portrait of Taufiqur Rahaman" width="337" height="337">
+  <p class="name"><a href="./">Taufiqur Rahaman</a></p>
+  <p class="role">Doctoral Researcher<br>
+  Department of Industrial and Systems Engineering<br>
+  Lamar University<br>
+  Beaumont, Texas</p>
+  <nav aria-label="Pages">
+    <ul>
+      <li><a href="./">Home</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="software.html" aria-current="page">Software</a></li>
+      <li><a href="cv.html">CV</a></li>
+    </ul>
+  </nav>
+  <ul class="profiles">
+    <li><a href="https://scholar.google.com/citations?user=bqV1cgsAAAAJ">Google Scholar</a></li>
+    <li><a href="https://github.com/rahamantaufiqur27">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/taufiqur-rahaman-30320730a">LinkedIn</a></li>
+  </ul>
+</aside>
+
+<main id="content">
+<h1>Research software</h1>
+
+<p class="lead">Open-source implementations of the methods in my papers. Each runs on public U.S.
+data, is distributed with tests, and documents its limitations. The results quoted are reproduced
+by the scripts in each repository.</p>
+
+<table class="grid">
+  <thead><tr><th scope="col">Project</th><th scope="col">Purpose</th><th scope="col">Data</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><a href="#water-quality-data-integration">Water quality data integration</a></th><td>Combine USGS sensor data and EPA system records; grade sensor health</td><td>USGS NWIS, EPA ECHO</td></tr>
+    <tr><th scope="row"><a href="#water-sensor-network-analytics">Water sensor network analytics</a></th><td>Place sensors, separate faults from events, schedule maintenance</td><td>EPANET Net3, USGS NWIS</td></tr>
+    <tr><th scope="row"><a href="#pfas-treatment-selector">PFAS treatment selector</a></th><td>Compare carbon, ion exchange and reverse osmosis for PFAS</td><td>EPA 815-R-24-012, UCMR 5</td></tr>
+    <tr><th scope="row"><a href="#water-system-compliance-risk">Water system compliance risk</a></th><td>Auditable risk score for drinking-water noncompliance</td><td>EPA ECHO</td></tr>
+  </tbody>
+</table>
+
+<section id="water-quality-data-integration" class="entry">
+  <h2>Water quality data integration</h2>
+  <p>A pipeline that brings U.S. Geological Survey sensor readings and EPA drinking-water system records into one layered warehouse, assigns a quality flag to every reading, fills short gaps with labelled estimates, grades sensor health, and exports GIS-ready layers.</p>
+  <ul class="findings">
+    <li>In a ten-day run on Texas, 29 of 106 listed stations returned no data, and 14 sensors were transmitting only the agency's no-data value.</li>
+    <li>A backtest on measured readings determined which gap-filling method suits which parameter.</li>
+  </ul>
+  <figure>
+    <img src="assets/img/water-quality-data-integration.png" alt="Map of Texas water-quality stations by sensor health" loading="lazy" width="1050" height="900" class="narrow">
+    <figcaption><span>Figure 1.</span> USGS continuous water-quality stations in Texas, graded by sensor health over ten days in December 2026.</figcaption>
+  </figure>
+  <dl class="facts">
+    <dt>Theme</dt><dd><a href="research.html#monitoring">Environmental monitoring</a></dd>
+    <dt>Built with</dt><dd>Python, DuckDB, SQL</dd>
+    <dt>Data</dt><dd>USGS NWIS, EPA ECHO</dd>
+    <dt>Repository</dt><dd><a href="https://github.com/rahamantaufiqur27/water-quality-data-integration">github.com/rahamantaufiqur27/water-quality-data-integration</a></dd>
+  </dl>
+</section>
+<section id="water-sensor-network-analytics" class="entry">
+  <h2>Water sensor network analytics</h2>
+  <p>Three connected tools: exact sensor placement under a budget on EPANET networks, formulated as a mixed-integer program; a classifier that separates instrument faults from water-quality events in multi-parameter sonde records; and a crew-constrained maintenance scheduler weighted by the criticality of each sensor.</p>
+  <ul class="findings">
+    <li>Five optimally placed sensors detect contamination in 6.4 hours on average, against 12.0 hours for twelve placed at random.</li>
+    <li>On real sonde data with simulated disturbances, false event alarms caused by instrument faults fall from 72% to 14%.</li>
+  </ul>
+  <figure>
+    <img src="assets/img/water-sensor-network-analytics.png" alt="Detection time and mass consumed against number of sensors" loading="lazy" width="1500" height="570">
+    <figcaption><span>Figure 2.</span> Optimal, greedy and random sensor placement on the EPANET Net3 network across 184 contamination scenarios.</figcaption>
+  </figure>
+  <dl class="facts">
+    <dt>Theme</dt><dd><a href="research.html#monitoring">Environmental monitoring</a></dd>
+    <dt>Built with</dt><dd>Python, WNTR/EPANET, SciPy (HiGHS), scikit-learn</dd>
+    <dt>Data</dt><dd>EPANET Net3, USGS NWIS</dd>
+    <dt>Repository</dt><dd><a href="https://github.com/rahamantaufiqur27/water-sensor-network-analytics">github.com/rahamantaufiqur27/water-sensor-network-analytics</a></dd>
+  </dl>
+</section>
+<section id="pfas-treatment-selector" class="entry">
+  <h2>PFAS treatment selector</h2>
+  <p>A screening tool for water systems over the federal PFAS limits. It compares granular activated carbon, ion exchange and reverse osmosis using EPA's published bed-life regressions and all 2,592 of EPA's published cost equations, under both the 2024 rule and the 2026 proposal.</p>
+  <ul class="findings">
+    <li>Reproduces EPA's small-system cost-per-household table to within 1%.</li>
+    <li>On EPA's national monitoring data, the 2026 proposal changes the number of systems needing treatment by fewer than 1 in 100.</li>
+  </ul>
+  <figure>
+    <img src="assets/img/pfas-treatment-selector.png" alt="Screening cost per thousand gallons against plant size for three technologies" loading="lazy" width="1500" height="570">
+    <figcaption><span>Figure 3.</span> Screening cost of PFAS treatment by technology and plant size at two levels of total organic carbon, from EPA's cost curves.</figcaption>
+  </figure>
+  <dl class="facts">
+    <dt>Theme</dt><dd><a href="research.html#treatment">Water treatment</a></dd>
+    <dt>Built with</dt><dd>Python</dd>
+    <dt>Data</dt><dd>EPA 815-R-24-012, UCMR 5</dd>
+    <dt>Repository</dt><dd><a href="https://github.com/rahamantaufiqur27/pfas-treatment-selector">github.com/rahamantaufiqur27/pfas-treatment-selector</a></dd>
+  </dl>
+</section>
+<section id="water-system-compliance-risk" class="entry">
+  <h2>Water system compliance risk</h2>
+  <p>An auditable risk score for Safe Drinking Water Act noncompliance, evaluated on 25,955 public water systems in eight states with each state held out in turn. Every score is accompanied by its reasons, and the reasons sum exactly to the score.</p>
+  <ul class="findings">
+    <li>The transparent model gives up 0.005 AUC against a gradient-boosted benchmark.</li>
+    <li>No model predicts a first violation from compliance records alone, which is the argument for observing the infrastructure directly.</li>
+  </ul>
+  <figure>
+    <img src="assets/img/water-system-compliance-risk.png" alt="Violators found, calibration, and model coefficients" loading="lazy" width="2250" height="630">
+    <figcaption><span>Figure 4.</span> Held-out performance, calibration, and the complete set of model coefficients.</figcaption>
+  </figure>
+  <dl class="facts">
+    <dt>Theme</dt><dd><a href="research.html#xai">Explainable AI for infrastructure</a></dd>
+    <dt>Built with</dt><dd>Python, scikit-learn</dd>
+    <dt>Data</dt><dd>EPA ECHO</dd>
+    <dt>Repository</dt><dd><a href="https://github.com/rahamantaufiqur27/water-system-compliance-risk">github.com/rahamantaufiqur27/water-system-compliance-risk</a></dd>
+  </dl>
+</section>
+
+<footer>
+  <p>© 2026 Taufiqur Rahaman. Last updated December 2026.</p>
+</footer>
+</main>
+</div>
+</body>
+</html>
