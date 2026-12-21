@@ -163,7 +163,7 @@ def sidebar(current: str) -> str:
         f'{" aria-current=\"page\"" if f == current else ""}>{label}</a></li>'
         for f, label, _ in PAGES)
     return f"""<aside class="sidebar">
-  <img class="portrait" src="assets/img/taufiqur-rahaman.jpg" alt="Portrait of Taufiqur Rahaman" width="337" height="337">
+  <img class="portrait" src="assets/img/taufiqur-rahaman.jpg" alt="Portrait of Taufiqur Rahaman" width="450" height="337">
   <p class="name"><a href="./">Taufiqur Rahaman</a></p>
   <p class="role">Doctoral Researcher<br>
   Department of Industrial and Systems Engineering<br>
