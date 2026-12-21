@@ -49,6 +49,9 @@ by the scripts in each repository.</p>
     <tr><th scope="row"><a href="#water-sensor-network-analytics">Water sensor network analytics</a></th><td>Place sensors, separate faults from events, schedule maintenance</td><td>EPANET Net3, USGS NWIS</td></tr>
     <tr><th scope="row"><a href="#pfas-treatment-selector">PFAS treatment selector</a></th><td>Compare carbon, ion exchange and reverse osmosis for PFAS</td><td>EPA 815-R-24-012, UCMR 5</td></tr>
     <tr><th scope="row"><a href="#water-system-compliance-risk">Water system compliance risk</a></th><td>Auditable risk score for drinking-water noncompliance</td><td>EPA ECHO</td></tr>
+    <tr><th scope="row"><a href="#air-quality-monitoring-gaps">Air quality monitoring gaps</a></th><td>Find where the regulatory PM2.5 network has gaps</td><td>EPA AirData, Census population estimates</td></tr>
+    <tr><th scope="row"><a href="#wastewater-resource-recovery">Wastewater resource recovery</a></th><td>Screen energy and nutrient recovery potential at treatment works</td><td>EPA NPDES export, EPA CHP Partnership (2011)</td></tr>
+    <tr><th scope="row"><a href="#ground-subsidence-gnss">Ground subsidence from GNSS</a></th><td>Measure vertical land motion as ground truth for InSAR</td><td>Nevada Geodetic Laboratory GNSS archive</td></tr>
   </tbody>
 </table>
 
@@ -122,6 +125,60 @@ by the scripts in each repository.</p>
     <dt>Built with</dt><dd>Python, scikit-learn</dd>
     <dt>Data</dt><dd>EPA ECHO</dd>
     <dt>Repository</dt><dd><a href="https://github.com/rahamantaufiqur27/water-system-compliance-risk">github.com/rahamantaufiqur27/water-system-compliance-risk</a></dd>
+  </dl>
+</section>
+<section id="air-quality-monitoring-gaps" class="entry">
+  <h2>Air quality monitoring gaps</h2>
+  <p>An analysis of the U.S. regulatory network for fine particulate matter: which counties have no monitor and how many people live in them, how many sites fail EPA's own data-completeness test, and how closely two monitors at the same site agree.</p>
+  <ul class="findings">
+    <li>In 2024, 632 of 3,135 counties had a regulatory PM2.5 monitor; 103.6 million people lived in counties without one.</li>
+    <li>At sites with two monitors, the annual means differ by a median of 10.5%, and in 18% of pairs the two fall on opposite sides of the 2024 standard.</li>
+  </ul>
+  <figure>
+    <img src="assets/img/air-quality-monitoring-gaps.png" alt="County coverage by population, three-year averages by site, and collocated monitor pairs" loading="lazy" width="2250" height="645">
+    <figcaption><span>Figure 5.</span> Coverage of the regulatory PM2.5 network by county size, three-year averages against the 2024 standard, and agreement between collocated monitors.</figcaption>
+  </figure>
+  <dl class="facts">
+    <dt>Theme</dt><dd><a href="research.html#monitoring">Environmental monitoring</a></dd>
+    <dt>Built with</dt><dd>Python, pandas</dd>
+    <dt>Data</dt><dd>EPA AirData, Census population estimates</dd>
+    <dt>Repository</dt><dd><a href="https://github.com/rahamantaufiqur27/air-quality-monitoring-gaps">github.com/rahamantaufiqur27/air-quality-monitoring-gaps</a></dd>
+  </dl>
+</section>
+<section id="wastewater-resource-recovery" class="entry">
+  <h2>Wastewater resource recovery</h2>
+  <p>A national inventory of 14,393 publicly owned treatment works built from EPA's discharge-permit records, with the digester-gas energy potential and the nitrogen and phosphorus load of each. Unit errors and stale permit versions in the records are detected and repaired.</p>
+  <ul class="findings">
+    <li>Expected digester-gas capacity of 578 MW nationally, consistent with EPA's own estimate of about 600 MW existing or feasible.</li>
+    <li>Forty-eight plants carry 26% of the national flow; the 10,412 plants under 1 MGD carry under 7%.</li>
+  </ul>
+  <figure>
+    <img src="assets/img/wastewater-resource-recovery.png" alt="Plants by size, share of national flow by size, and energy potential by state" loading="lazy" width="2250" height="645">
+    <figcaption><span>Figure 6.</span> U.S. treatment works by size, where the flow is, and digester-gas energy potential by state.</figcaption>
+  </figure>
+  <dl class="facts">
+    <dt>Theme</dt><dd><a href="research.html#treatment">Water treatment</a></dd>
+    <dt>Built with</dt><dd>Python, pandas</dd>
+    <dt>Data</dt><dd>EPA NPDES export, EPA CHP Partnership (2011)</dd>
+    <dt>Repository</dt><dd><a href="https://github.com/rahamantaufiqur27/wastewater-resource-recovery">github.com/rahamantaufiqur27/wastewater-resource-recovery</a></dd>
+  </dl>
+</section>
+<section id="ground-subsidence-gnss" class="entry">
+  <h2>Ground subsidence from GNSS</h2>
+  <p>Robust vertical rates, uncertainties and changes over time from public GNSS station records, using the median of slopes between days one year apart so that seasonal cycles, equipment steps and outliers do not bias the trend. These station rates are what an InSAR subsidence map is calibrated against.</p>
+  <ul class="findings">
+    <li>Of 94 long-record stations around Houston, 74 are sinking; the fastest at 19.8 mm a year, about 25 cm since 2014.</li>
+    <li>Rates agree with those published by the laboratory that produces the data (correlation 0.987, median difference 0.56 mm a year).</li>
+  </ul>
+  <figure>
+    <img src="assets/img/ground-subsidence-gnss.png" alt="Map of vertical rates, comparison with published rates, and one station&#x27;s record" loading="lazy" width="2250" height="660">
+    <figcaption><span>Figure 7.</span> Vertical land motion at 94 GNSS stations around Houston, the check against published rates, and the fastest-sinking record.</figcaption>
+  </figure>
+  <dl class="facts">
+    <dt>Theme</dt><dd><a href="research.html#geospatial">Geospatial risk</a></dd>
+    <dt>Built with</dt><dd>Python, NumPy</dd>
+    <dt>Data</dt><dd>Nevada Geodetic Laboratory GNSS archive</dd>
+    <dt>Repository</dt><dd><a href="https://github.com/rahamantaufiqur27/ground-subsidence-gnss">github.com/rahamantaufiqur27/ground-subsidence-gnss</a></dd>
   </dl>
 </section>
 

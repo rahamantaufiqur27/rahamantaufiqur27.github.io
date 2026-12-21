@@ -139,6 +139,51 @@ SOFTWARE = [
                    "the argument for observing the infrastructure directly."],
          alt="Violators found, calibration, and model coefficients",
          caption="Held-out performance, calibration, and the complete set of model coefficients."),
+    dict(slug="air-quality-monitoring-gaps", name="Air quality monitoring gaps",
+         theme="monitoring", purpose="Find where the regulatory PM2.5 network has gaps",
+         stack="Python, pandas", data="EPA AirData, Census population estimates",
+         size=(2250, 645),
+         text="An analysis of the U.S. regulatory network for fine particulate matter: which "
+              "counties have no monitor and how many people live in them, how many sites fail "
+              "EPA's own data-completeness test, and how closely two monitors at the same site "
+              "agree.",
+         findings=["In 2024, 632 of 3,135 counties had a regulatory PM2.5 monitor; 103.6 million "
+                   "people lived in counties without one.",
+                   "At sites with two monitors, the annual means differ by a median of 10.5%, and "
+                   "in 18% of pairs the two fall on opposite sides of the 2024 standard."],
+         alt="County coverage by population, three-year averages by site, and collocated monitor pairs",
+         caption="Coverage of the regulatory PM2.5 network by county size, three-year averages "
+                 "against the 2024 standard, and agreement between collocated monitors."),
+    dict(slug="wastewater-resource-recovery", name="Wastewater resource recovery",
+         theme="treatment", purpose="Screen energy and nutrient recovery potential at treatment works",
+         stack="Python, pandas", data="EPA NPDES export, EPA CHP Partnership (2011)",
+         size=(2250, 645),
+         text="A national inventory of 14,393 publicly owned treatment works built from EPA's "
+              "discharge-permit records, with the digester-gas energy potential and the nitrogen "
+              "and phosphorus load of each. Unit errors and stale permit versions in the records "
+              "are detected and repaired.",
+         findings=["Expected digester-gas capacity of 578 MW nationally, consistent with EPA's own "
+                   "estimate of about 600 MW existing or feasible.",
+                   "Forty-eight plants carry 26% of the national flow; the 10,412 plants under "
+                   "1 MGD carry under 7%."],
+         alt="Plants by size, share of national flow by size, and energy potential by state",
+         caption="U.S. treatment works by size, where the flow is, and digester-gas energy "
+                 "potential by state."),
+    dict(slug="ground-subsidence-gnss", name="Ground subsidence from GNSS",
+         theme="geospatial", purpose="Measure vertical land motion as ground truth for InSAR",
+         stack="Python, NumPy", data="Nevada Geodetic Laboratory GNSS archive",
+         size=(2250, 660),
+         text="Robust vertical rates, uncertainties and changes over time from public GNSS station "
+              "records, using the median of slopes between days one year apart so that seasonal "
+              "cycles, equipment steps and outliers do not bias the trend. These station rates are "
+              "what an InSAR subsidence map is calibrated against.",
+         findings=["Of 94 long-record stations around Houston, 74 are sinking; the fastest at "
+                   "19.8 mm a year, about 25 cm since 2014.",
+                   "Rates agree with those published by the laboratory that produces the data "
+                   "(correlation 0.987, median difference 0.56 mm a year)."],
+         alt="Map of vertical rates, comparison with published rates, and one station's record",
+         caption="Vertical land motion at 94 GNSS stations around Houston, the check against "
+                 "published rates, and the fastest-sinking record."),
 ]
 
 THEME_TEXT = {
@@ -427,7 +472,7 @@ def cv() -> str:
 <section>
   <h2>Publications and software</h2>
   <p>Eight peer-reviewed journal articles, listed on the <a href="publications.html">publications
-  page</a>, and four open-source research tools, described on the <a href="software.html">software
+  page</a>, and seven open-source research tools, described on the <a href="software.html">software
   page</a>.</p>
 </section>
 
