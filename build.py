@@ -10,6 +10,7 @@ are committed, so GitHub Pages serves them directly.
 
 from __future__ import annotations
 
+import hashlib
 from html import escape
 from pathlib import Path
 
@@ -19,6 +20,10 @@ SCHOLAR = "https://scholar.google.com/citations?user=bqV1cgsAAAAJ"
 GITHUB = "https://github.com/rahamantaufiqur27"
 LINKEDIN = "https://www.linkedin.com/in/taufiqur-rahaman-30320730a"
 UPDATED = "December 2026"
+
+# The stylesheet link carries a fingerprint of its contents, so a browser that has an older
+# copy cached fetches the new one as soon as the pages change.
+STYLE_VERSION = hashlib.sha1((ROOT / "assets" / "style.css").read_bytes()).hexdigest()[:10]
 
 PAGES = [  # file, menu label, page title
     ("index.html", "Home", "About"),
@@ -206,7 +211,7 @@ def page(filename: str, title: str, body: str, description: str) -> str:
 <meta property="og:image" content="{SITE}assets/img/taufiqur-rahaman.jpg">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314213d'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23c9a54a' text-anchor='middle'%3ETR%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v={STYLE_VERSION}">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
