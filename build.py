@@ -242,6 +242,27 @@ SOFTWARE = [
          alt="Map of conductance trends, direction of trend by state, and the steepest rising record",
          caption="Trends in specific conductance at 103 long-record stream sites, the direction "
                  "of trend by state, and the steepest freshwater rise."),
+    dict(slug="dissolved-oxygen-forecast", name="Dissolved oxygen early warning",
+         theme="monitoring", purpose="Machine-learning forecast of low oxygen, one to seven days ahead",
+         stack="Python, scikit-learn (gradient boosting), conformal prediction",
+         data="USGS daily sensor records, 103 sites",
+         size=(2400, 675),
+         text="A machine-learning model that forecasts the daily minimum dissolved oxygen in a "
+              "stream one, three and seven days ahead from the readings a monitoring station "
+              "already transmits, with a calibrated interval and the chance of falling below "
+              "5&nbsp;mg/L. It is trained on 83 U.S. Geological Survey stations and tested on later "
+              "years, both at those stations and at 20 stations it never saw.",
+         findings=["Forecast error is 8 to 14% lower than persistence. At seven days the model only "
+                   "ties the classical damped-anomaly forecast at stations with long histories.",
+                   "Skill at stations the model never trained on matches skill at known ones, so "
+                   "a newly installed sensor gets a working forecast, which the classical method "
+                   "cannot give.",
+                   "Three days ahead it catches about three quarters of new low-oxygen episodes, "
+                   "at roughly four alarms per episode caught. Nominal 90% intervals cover 87 to "
+                   "89% of outcomes."],
+         alt="Forecast skill by horizon, share of new low-oxygen episodes caught, and an example forecast",
+         caption="Forecast error removed relative to persistence, new low-oxygen episodes caught "
+                 "at a 5% false-alarm rate, and three-day forecasts at one station in 2024."),
 ]
 
 THEME_TEXT = {
@@ -250,7 +271,8 @@ THEME_TEXT = {
                   "should go, how to tell a failing instrument from a real change in the water, "
                   "which sensors to service first, and how to combine the records that different "
                   "agencies keep about the same water. I also study what long sensor records "
-                  "say about how water quality is changing.",
+                  "say about how water quality is changing, and build machine-learning "
+                  "forecasts that turn those records into early warnings.",
     "treatment": "Utilities facing new contaminant limits have to choose a treatment train under "
                  "real cost and regulatory constraints. I work on selection frameworks for advanced "
                  "filtration, with PFAS as the current focus, and on energy and nutrient recovery "
@@ -533,7 +555,7 @@ def cv() -> str:
 <section>
   <h2>Publications and software</h2>
   <p>Eight peer-reviewed journal articles, listed on the <a href="publications.html">publications
-  page</a>, and ten open-source research tools, described on the <a href="software.html">software
+  page</a>, and eleven open-source research tools, described on the <a href="software.html">software
   page</a>.</p>
 </section>
 

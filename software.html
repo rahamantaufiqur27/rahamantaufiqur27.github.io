@@ -55,6 +55,7 @@ by the scripts in each repository.</p>
     <tr><th scope="row"><a href="#water-network-digital-twin">Water network digital twin</a></th><td>Simulate pipe breaks, source outages and demand surges; rank critical pipes</td><td>EPANET Net3 benchmark network</td></tr>
     <tr><th scope="row"><a href="#extreme-rainfall-design">Extreme rainfall design depths</a></th><td>Estimate design-storm depths and test whether they have changed</td><td>NOAA GHCN-Daily, 467 stations</td></tr>
     <tr><th scope="row"><a href="#stream-salinity-trends">Stream salinity trends</a></th><td>Test long sensor records for rising or falling salinity</td><td>USGS daily specific conductance, 111 sites</td></tr>
+    <tr><th scope="row"><a href="#dissolved-oxygen-forecast">Dissolved oxygen early warning</a></th><td>Machine-learning forecast of low oxygen, one to seven days ahead</td><td>USGS daily sensor records, 103 sites</td></tr>
   </tbody>
 </table>
 
@@ -239,6 +240,25 @@ by the scripts in each repository.</p>
     <dt>Built with</dt><dd>Python, NumPy, pandas</dd>
     <dt>Data</dt><dd>USGS daily specific conductance, 111 sites</dd>
     <dt>Repository</dt><dd><a href="https://github.com/rahamantaufiqur27/stream-salinity-trends">github.com/rahamantaufiqur27/stream-salinity-trends</a></dd>
+  </dl>
+</section>
+<section id="dissolved-oxygen-forecast" class="entry">
+  <h2>Dissolved oxygen early warning</h2>
+  <p>A machine-learning model that forecasts the daily minimum dissolved oxygen in a stream one, three and seven days ahead from the readings a monitoring station already transmits, with a calibrated interval and the chance of falling below 5&nbsp;mg/L. It is trained on 83 U.S. Geological Survey stations and tested on later years, both at those stations and at 20 stations it never saw.</p>
+  <ul class="findings">
+    <li>Forecast error is 8 to 14% lower than persistence. At seven days the model only ties the classical damped-anomaly forecast at stations with long histories.</li>
+    <li>Skill at stations the model never trained on matches skill at known ones, so a newly installed sensor gets a working forecast, which the classical method cannot give.</li>
+    <li>Three days ahead it catches about three quarters of new low-oxygen episodes, at roughly four alarms per episode caught. Nominal 90% intervals cover 87 to 89% of outcomes.</li>
+  </ul>
+  <figure>
+    <img src="assets/img/dissolved-oxygen-forecast.png" alt="Forecast skill by horizon, share of new low-oxygen episodes caught, and an example forecast" loading="lazy" width="2400" height="675">
+    <figcaption><span>Figure 11.</span> Forecast error removed relative to persistence, new low-oxygen episodes caught at a 5% false-alarm rate, and three-day forecasts at one station in 2024.</figcaption>
+  </figure>
+  <dl class="facts">
+    <dt>Theme</dt><dd><a href="research.html#monitoring">Environmental monitoring</a></dd>
+    <dt>Built with</dt><dd>Python, scikit-learn (gradient boosting), conformal prediction</dd>
+    <dt>Data</dt><dd>USGS daily sensor records, 103 sites</dd>
+    <dt>Repository</dt><dd><a href="https://github.com/rahamantaufiqur27/dissolved-oxygen-forecast">github.com/rahamantaufiqur27/dissolved-oxygen-forecast</a></dd>
   </dl>
 </section>
 
