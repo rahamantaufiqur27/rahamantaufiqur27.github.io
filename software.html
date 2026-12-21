@@ -52,6 +52,9 @@ by the scripts in each repository.</p>
     <tr><th scope="row"><a href="#air-quality-monitoring-gaps">Air quality monitoring gaps</a></th><td>Find where the regulatory PM2.5 network has gaps</td><td>EPA AirData, Census population estimates</td></tr>
     <tr><th scope="row"><a href="#wastewater-resource-recovery">Wastewater resource recovery</a></th><td>Screen energy and nutrient recovery potential at treatment works</td><td>EPA NPDES export, EPA CHP Partnership (2011)</td></tr>
     <tr><th scope="row"><a href="#ground-subsidence-gnss">Ground subsidence from GNSS</a></th><td>Measure vertical land motion as ground truth for InSAR</td><td>Nevada Geodetic Laboratory GNSS archive</td></tr>
+    <tr><th scope="row"><a href="#water-network-digital-twin">Water network digital twin</a></th><td>Simulate pipe breaks, source outages and demand surges; rank critical pipes</td><td>EPANET Net3 benchmark network</td></tr>
+    <tr><th scope="row"><a href="#extreme-rainfall-design">Extreme rainfall design depths</a></th><td>Estimate design-storm depths and test whether they have changed</td><td>NOAA GHCN-Daily, 467 stations</td></tr>
+    <tr><th scope="row"><a href="#stream-salinity-trends">Stream salinity trends</a></th><td>Test long sensor records for rising or falling salinity</td><td>USGS daily specific conductance, 111 sites</td></tr>
   </tbody>
 </table>
 
@@ -121,7 +124,7 @@ by the scripts in each repository.</p>
     <figcaption><span>Figure 4.</span> Held-out performance, calibration, and the complete set of model coefficients.</figcaption>
   </figure>
   <dl class="facts">
-    <dt>Theme</dt><dd><a href="research.html#xai">Explainable AI for infrastructure</a></dd>
+    <dt>Theme</dt><dd><a href="research.html#xai">Resilient and explainable infrastructure</a></dd>
     <dt>Built with</dt><dd>Python, scikit-learn</dd>
     <dt>Data</dt><dd>EPA ECHO</dd>
     <dt>Repository</dt><dd><a href="https://github.com/rahamantaufiqur27/water-system-compliance-risk">github.com/rahamantaufiqur27/water-system-compliance-risk</a></dd>
@@ -179,6 +182,63 @@ by the scripts in each repository.</p>
     <dt>Built with</dt><dd>Python, NumPy</dd>
     <dt>Data</dt><dd>Nevada Geodetic Laboratory GNSS archive</dd>
     <dt>Repository</dt><dd><a href="https://github.com/rahamantaufiqur27/ground-subsidence-gnss">github.com/rahamantaufiqur27/ground-subsidence-gnss</a></dd>
+  </dl>
+</section>
+<section id="water-network-digital-twin" class="entry">
+  <h2>Water network digital twin</h2>
+  <p>A what-if engine for drinking water distribution networks. Given a hydraulic model and a scenario, it reports how much of the requested water still reaches customers, how many people are affected, and how long storage carries the system. Simulation is pressure-driven, so demand falls as pressure falls. A solver that kept delivering water to disconnected parts of the network was identified, replaced, and guarded against with a test.</p>
+  <ul class="findings">
+    <li>On the Net3 benchmark, 30 of 117 pipes matter: closing any of the other 87 for two days costs no service. The worst single failure removes 61% of supply.</li>
+    <li>Ranking pipes by diameter, by normal flow, or by whether they are the only route finds at most six of the ten most damaging; the simulation is needed.</li>
+    <li>The network absorbs a 40% demand surge, then degrades quickly: at double demand, 67,000 of 79,000 people are under-served.</li>
+  </ul>
+  <figure>
+    <img src="assets/img/water-network-digital-twin.png" alt="Service lost per pipe, service over time after losing a source, and service under demand surge" loading="lazy" width="2250" height="645">
+    <figcaption><span>Figure 8.</span> Net3 benchmark: service lost when each pipe is closed, demand met after a source is cut off, and service delivered as demand is scaled up.</figcaption>
+  </figure>
+  <dl class="facts">
+    <dt>Theme</dt><dd><a href="research.html#xai">Resilient and explainable infrastructure</a></dd>
+    <dt>Built with</dt><dd>Python, WNTR, NetworkX</dd>
+    <dt>Data</dt><dd>EPANET Net3 benchmark network</dd>
+    <dt>Repository</dt><dd><a href="https://github.com/rahamantaufiqur27/water-network-digital-twin">github.com/rahamantaufiqur27/water-network-digital-twin</a></dd>
+  </dl>
+</section>
+<section id="extreme-rainfall-design" class="entry">
+  <h2>Extreme rainfall design depths</h2>
+  <p>Design-storm depths for drainage infrastructure, estimated from long-running U.S. weather stations with the generalized extreme value distribution, and compared between 1950&ndash;1987 and 1988&ndash;2025. Neighbouring stations share storms, so the significance test shuffles whole years across all stations together instead of treating each station as independent.</p>
+  <ul class="findings">
+    <li>Across 358 stations in 48 states, the typical wettest day of the year became 3.5% wetter, a shift unlikely to be chance. The increase is an eastern one, clearest in the Southeast (+7.6% in the 25-year depth).</li>
+    <li>A plain count of stations that went up gives p = 0.017; the test that respects spatial dependence gives p = 0.11. The naive test overstates the evidence.</li>
+    <li>A single station&rsquo;s 25-year depth moved by 12.5% in one direction or the other at the median, almost all of it sampling noise.</li>
+  </ul>
+  <figure>
+    <img src="assets/img/extreme-rainfall-design.png" alt="Map of change in 25-year rainfall depth, histogram of station changes, and change by region" loading="lazy" width="2400" height="690">
+    <figcaption><span>Figure 9.</span> Change in the 25-year daily rainfall depth between 1950&ndash;1987 and 1988&ndash;2025 at 358 stations, station by station and by region.</figcaption>
+  </figure>
+  <dl class="facts">
+    <dt>Theme</dt><dd><a href="research.html#xai">Resilient and explainable infrastructure</a></dd>
+    <dt>Built with</dt><dd>Python, NumPy, SciPy</dd>
+    <dt>Data</dt><dd>NOAA GHCN-Daily, 467 stations</dd>
+    <dt>Repository</dt><dd><a href="https://github.com/rahamantaufiqur27/extreme-rainfall-design">github.com/rahamantaufiqur27/extreme-rainfall-design</a></dd>
+  </dl>
+</section>
+<section id="stream-salinity-trends" class="entry">
+  <h2>Stream salinity trends</h2>
+  <p>Long-term trends in stream specific conductance, the most widely recorded measure of dissolved salts, at every U.S. Geological Survey site in 16 states with 20 or more years of daily data. Each record is tested with the seasonal Kendall method, implemented from its definition, and again on annual medians because consecutive months are not independent.</p>
+  <ul class="findings">
+    <li>Of 91 freshwater sites, 30 are rising and 19 falling on the stricter test; nearly half show no trend. There is no single national direction.</li>
+    <li>Georgia stands out: 16 of 25 sites are rising, in dilute streams mostly around Atlanta.</li>
+    <li>The monthly test alone flags 72 of 91 sites as trending; the annual test confirms 49.</li>
+  </ul>
+  <figure>
+    <img src="assets/img/stream-salinity-trends.png" alt="Map of conductance trends, direction of trend by state, and the steepest rising record" loading="lazy" width="2400" height="690">
+    <figcaption><span>Figure 10.</span> Trends in specific conductance at 103 long-record stream sites, the direction of trend by state, and the steepest freshwater rise.</figcaption>
+  </figure>
+  <dl class="facts">
+    <dt>Theme</dt><dd><a href="research.html#monitoring">Environmental monitoring</a></dd>
+    <dt>Built with</dt><dd>Python, NumPy, pandas</dd>
+    <dt>Data</dt><dd>USGS daily specific conductance, 111 sites</dd>
+    <dt>Repository</dt><dd><a href="https://github.com/rahamantaufiqur27/stream-salinity-trends">github.com/rahamantaufiqur27/stream-salinity-trends</a></dd>
   </dl>
 </section>
 

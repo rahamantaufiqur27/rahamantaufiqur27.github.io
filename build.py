@@ -38,7 +38,7 @@ PAGES = [  # file, menu label, page title
 THEMES = {
     "monitoring": "Environmental monitoring",
     "treatment": "Water treatment",
-    "xai": "Explainable AI for infrastructure",
+    "xai": "Resilient and explainable infrastructure",
     "geospatial": "Geospatial risk",
 }
 
@@ -186,6 +186,62 @@ SOFTWARE = [
          alt="Map of vertical rates, comparison with published rates, and one station's record",
          caption="Vertical land motion at 94 GNSS stations around Houston, the check against "
                  "published rates, and the fastest-sinking record."),
+    dict(slug="water-network-digital-twin", name="Water network digital twin",
+         theme="xai", purpose="Simulate pipe breaks, source outages and demand surges; rank critical pipes",
+         stack="Python, WNTR, NetworkX", data="EPANET Net3 benchmark network",
+         size=(2250, 645),
+         text="A what-if engine for drinking water distribution networks. Given a hydraulic model "
+              "and a scenario, it reports how much of the requested water still reaches customers, "
+              "how many people are affected, and how long storage carries the system. Simulation "
+              "is pressure-driven, so demand falls as pressure falls. A solver that kept "
+              "delivering water to disconnected parts of the network was identified, replaced, "
+              "and guarded against with a test.",
+         findings=["On the Net3 benchmark, 30 of 117 pipes matter: closing any of the other 87 for "
+                   "two days costs no service. The worst single failure removes 61% of supply.",
+                   "Ranking pipes by diameter, by normal flow, or by whether they are the only route "
+                   "finds at most six of the ten most damaging; the simulation is needed.",
+                   "The network absorbs a 40% demand surge, then degrades quickly: at double "
+                   "demand, 67,000 of 79,000 people are under-served."],
+         alt="Service lost per pipe, service over time after losing a source, and service under demand surge",
+         caption="Net3 benchmark: service lost when each pipe is closed, demand met after a source "
+                 "is cut off, and service delivered as demand is scaled up."),
+    dict(slug="extreme-rainfall-design", name="Extreme rainfall design depths",
+         theme="xai", purpose="Estimate design-storm depths and test whether they have changed",
+         stack="Python, NumPy, SciPy", data="NOAA GHCN-Daily, 467 stations",
+         size=(2400, 690),
+         text="Design-storm depths for drainage infrastructure, estimated from long-running U.S. "
+              "weather stations with the generalized extreme value distribution, and compared "
+              "between 1950&ndash;1987 and 1988&ndash;2025. Neighbouring stations share storms, so "
+              "the significance test shuffles whole years across all stations together instead "
+              "of treating each station as independent.",
+         findings=["Across 358 stations in 48 states, the typical wettest day of the year became "
+                   "3.5% wetter, a shift unlikely to be chance. The increase is an eastern one, "
+                   "clearest in the Southeast (+7.6% in the 25-year depth).",
+                   "A plain count of stations that went up gives p = 0.017; the test that respects "
+                   "spatial dependence gives p = 0.11. The naive test overstates the evidence.",
+                   "A single station&rsquo;s 25-year depth moved by 12.5% in one direction or the "
+                   "other at the median, almost all of it sampling noise."],
+         alt="Map of change in 25-year rainfall depth, histogram of station changes, and change by region",
+         caption="Change in the 25-year daily rainfall depth between 1950&ndash;1987 and "
+                 "1988&ndash;2025 at 358 stations, station by station and by region."),
+    dict(slug="stream-salinity-trends", name="Stream salinity trends",
+         theme="monitoring", purpose="Test long sensor records for rising or falling salinity",
+         stack="Python, NumPy, pandas", data="USGS daily specific conductance, 111 sites",
+         size=(2400, 690),
+         text="Long-term trends in stream specific conductance, the most widely recorded measure "
+              "of dissolved salts, at every U.S. Geological Survey site in 16 states with 20 or "
+              "more years of daily data. Each record is tested with the seasonal Kendall method, "
+              "implemented from its definition, and again on annual medians because consecutive "
+              "months are not independent.",
+         findings=["Of 91 freshwater sites, 30 are rising and 19 falling on the stricter test; "
+                   "nearly half show no trend. There is no single national direction.",
+                   "Georgia stands out: 16 of 25 sites are rising, in dilute streams mostly around "
+                   "Atlanta.",
+                   "The monthly test alone flags 72 of 91 sites as trending; the annual test "
+                   "confirms 49."],
+         alt="Map of conductance trends, direction of trend by state, and the steepest rising record",
+         caption="Trends in specific conductance at 103 long-record stream sites, the direction "
+                 "of trend by state, and the steepest freshwater rise."),
 ]
 
 THEME_TEXT = {
@@ -193,7 +249,8 @@ THEME_TEXT = {
                   "the analytical layer of a monitoring network: where a limited number of sensors "
                   "should go, how to tell a failing instrument from a real change in the water, "
                   "which sensors to service first, and how to combine the records that different "
-                  "agencies keep about the same water.",
+                  "agencies keep about the same water. I also study what long sensor records "
+                  "say about how water quality is changing.",
     "treatment": "Utilities facing new contaminant limits have to choose a treatment train under "
                  "real cost and regulatory constraints. I work on selection frameworks for advanced "
                  "filtration, with PFAS as the current focus, and on energy and nutrient recovery "
@@ -201,7 +258,9 @@ THEME_TEXT = {
     "xai": "A prediction that directs inspection or investment has to be explained to the people "
            "it affects. I work on predictive models for infrastructure whose reasoning can be "
            "written out and audited, and on the materials and structural questions that determine "
-           "how infrastructure ages.",
+           "how infrastructure ages. I also build the simulation and design tools that resilience "
+           "planning depends on: what happens to a water network when a main or a source fails, "
+           "and whether the design storm behind a drainage standard still holds.",
     "geospatial": "Satellite radar measures ground movement over whole regions. I use InSAR and GIS "
                   "to model subsidence and to assess combined environmental hazards for the "
                   "communities exposed to them.",
@@ -474,7 +533,7 @@ def cv() -> str:
 <section>
   <h2>Publications and software</h2>
   <p>Eight peer-reviewed journal articles, listed on the <a href="publications.html">publications
-  page</a>, and seven open-source research tools, described on the <a href="software.html">software
+  page</a>, and ten open-source research tools, described on the <a href="software.html">software
   page</a>.</p>
 </section>
 
