@@ -24,6 +24,8 @@ UPDATED = "December 2026"
 # The stylesheet link carries a fingerprint of its contents, so a browser that has an older
 # copy cached fetches the new one as soon as the pages change.
 STYLE_VERSION = hashlib.sha1((ROOT / "assets" / "style.css").read_bytes()).hexdigest()[:10]
+PHOTO = "assets/img/taufiqur-rahaman.jpg"
+PHOTO_VERSION = hashlib.sha1((ROOT / PHOTO).read_bytes()).hexdigest()[:10]
 
 PAGES = [  # file, menu label, page title
     ("index.html", "Home", "About"),
@@ -215,7 +217,7 @@ def header(current: str) -> str:
     return f"""<header class="topbar">
   <div class="wrap">
     <a class="brand" href="./">
-      <img src="assets/img/taufiqur-rahaman.jpg" alt="" width="450" height="337">
+      <img src="{PHOTO}?v={PHOTO_VERSION}" alt="" width="600" height="600">
       <span>Taufiqur Rahaman</span>
     </a>
     <nav aria-label="Pages">
@@ -303,7 +305,7 @@ def home() -> str:
     <p class="links"><a href="{SCHOLAR}">Google Scholar</a> <a href="{GITHUB}">GitHub</a>
     <a href="{LINKEDIN}">LinkedIn</a></p>
   </div>
-  <img src="assets/img/taufiqur-rahaman.jpg" alt="Portrait of Taufiqur Rahaman" width="450" height="337">
+  <img src="{PHOTO}?v={PHOTO_VERSION}" alt="Portrait of Taufiqur Rahaman" width="600" height="600">
 </div>
 
 <p class="lead">I am a doctoral researcher in Industrial Engineering at Lamar University, supervised
