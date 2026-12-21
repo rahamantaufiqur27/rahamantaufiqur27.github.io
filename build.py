@@ -157,29 +157,34 @@ THEME_TEXT = {
 
 
 # ----------------------------------------------------------------------------- shared parts
-def sidebar(current: str) -> str:
+def header(current: str) -> str:
     items = "\n".join(
         f'      <li><a href="{"./" if f == "index.html" else f}"'
         f'{" aria-current=\"page\"" if f == current else ""}>{label}</a></li>'
         for f, label, _ in PAGES)
-    return f"""<aside class="sidebar">
-  <img class="portrait" src="assets/img/taufiqur-rahaman.jpg" alt="Portrait of Taufiqur Rahaman" width="450" height="337">
-  <p class="name"><a href="./">Taufiqur Rahaman</a></p>
-  <p class="role">Doctoral Researcher<br>
-  Department of Industrial and Systems Engineering<br>
-  Lamar University<br>
-  Beaumont, Texas</p>
-  <nav aria-label="Pages">
+    return f"""<header class="masthead">
+  <div class="band">
+    <div class="wrap identity">
+      <a class="crest" href="./" aria-hidden="true" tabindex="-1">TR</a>
+      <div>
+        <p class="name"><a href="./">Taufiqur Rahaman</a></p>
+        <p class="affiliation">Doctoral Researcher · Department of Industrial and Systems Engineering · Lamar University</p>
+      </div>
+    </div>
+  </div>
+  <nav class="menu" aria-label="Pages">
+    <div class="wrap">
     <ul>
 {items}
     </ul>
+    <ul class="profiles">
+      <li><a href="{SCHOLAR}">Google Scholar</a></li>
+      <li><a href="{GITHUB}">GitHub</a></li>
+      <li><a href="{LINKEDIN}">LinkedIn</a></li>
+    </ul>
+    </div>
   </nav>
-  <ul class="profiles">
-    <li><a href="{SCHOLAR}">Google Scholar</a></li>
-    <li><a href="{GITHUB}">GitHub</a></li>
-    <li><a href="{LINKEDIN}">LinkedIn</a></li>
-  </ul>
-</aside>"""
+</header>"""
 
 
 def page(filename: str, title: str, body: str, description: str) -> str:
@@ -200,26 +205,32 @@ def page(filename: str, title: str, body: str, description: str) -> str:
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}assets/img/taufiqur-rahaman.jpg">
 <link rel="canonical" href="{url}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f3a5f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'%3ETR%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314213d'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23c9a54a' text-anchor='middle'%3ETR%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<div class="page">
+{header(filename)}
 
-{sidebar(filename)}
-
-<main id="content">
+<main id="content" class="wrap sheet">
 <h1>{title}</h1>
 {body}
-<footer>
-  <p>© 2026 Taufiqur Rahaman. Last updated {UPDATED}.</p>
-</footer>
 </main>
-</div>
+
+<footer class="colophon">
+  <div class="wrap">
+    <p>Taufiqur Rahaman · Department of Industrial and Systems Engineering, Lamar University, Beaumont, Texas</p>
+    <p>© 2026 Taufiqur Rahaman. Last updated {UPDATED}.</p>
+  </div>
+</footer>
 </body>
 </html>
 """
+
+
+def numbered(p: dict) -> str:
+    """A reference with its bracketed number, as in a journal reference list."""
+    return f'<span class="num">[{p["n"]}]</span><span>{citation(p)}</span>'
 
 
 def citation(p: dict) -> str:
@@ -240,8 +251,10 @@ def home() -> str:
         f'<td>{sum(p["theme"] == key for p in PUBLICATIONS)}</td>'
         f'<td>{", ".join(f"""<a href="software.html#{s["slug"]}">{s["name"]}</a>""" for s in SOFTWARE if s["theme"] == key) or "–"}</td></tr>'
         for key, label in THEMES.items())
-    recent = "\n".join(f'    <li id="recent-{p["n"]}">{citation(p)}</li>' for p in PUBLICATIONS[:3])
+    recent = "\n".join(f'    <li>{numbered(p)}</li>' for p in PUBLICATIONS[:3])
     return f"""
+<div class="profile">
+<div class="bio">
 <p class="lead">I am a doctoral researcher in Industrial Engineering at Lamar University, supervised
 by Dr. James Curry. My work concerns the data and analytics behind water and air infrastructure:
 where to place sensors, how to combine what different agencies record, how to choose treatment, and
@@ -257,6 +270,20 @@ continuously observed, and the records that do exist sit in separate agencies th
 one another. The treatment science is mature. What is missing is the layer that follows the sensor:
 the data pipeline, the quality control, and analysis plain enough to act on. I work on that layer
 and publish both the methods and the code.</p>
+</div>
+
+<aside class="card" aria-label="Profile">
+  <img src="assets/img/taufiqur-rahaman.jpg" alt="Portrait of Taufiqur Rahaman" width="450" height="337">
+  <dl>
+    <dt>Position</dt><dd>Doctoral Researcher</dd>
+    <dt>Department</dt><dd>Industrial and Systems Engineering</dd>
+    <dt>Institution</dt><dd>Lamar University, Beaumont, Texas</dd>
+    <dt>Advisor</dt><dd>Dr. James Curry</dd>
+    <dt>Degrees</dt><dd>M.S., Environmental Engineering<br>B.Sc., Civil Engineering</dd>
+    <dt>Profiles</dt><dd><a href="{SCHOLAR}">Google Scholar</a><br><a href="{GITHUB}">GitHub</a><br><a href="{LINKEDIN}">LinkedIn</a></dd>
+  </dl>
+</aside>
+</div>
 
 <section>
   <h2>Research at a glance</h2>
@@ -317,15 +344,15 @@ def publications() -> str:
     blocks = []
     for year in years:
         items = "\n".join(
-            f'    <li id="p{p["n"]}" value="{p["n"]}">{citation(p)} '
-            f'<a class="tag" href="research.html#{p["theme"]}">{THEMES[p["theme"]]}</a></li>'
+            f'    <li id="p{p["n"]}"><span class="num">[{p["n"]}]</span><span>{citation(p)} '
+            f'<a class="tag" href="research.html#{p["theme"]}">{THEMES[p["theme"]]}</a></span></li>'
             for p in PUBLICATIONS if p["year"] == year)
         blocks.append(f"""
 <section>
   <h2>{year}</h2>
-  <ol class="pubs">
+  <ul class="refs">
 {items}
-  </ol>
+  </ul>
 </section>""")
     return f"""
 <p class="lead">Eight peer-reviewed journal articles, most recent first. Each is tagged with its
